@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Special Offers</title>
+</head>
+<body>
+
+<h1>Special Offers</h1>
+
+<div id="offers-container"></div>
+
+<script>
+fetch("http://127.0.0.1:8000/api/shope/special_offer_list/")
+  .then(res => {
+    if (!res.ok) {
+      throw new Error("HTTP error: " + res.status);
+    }
+    return res.json();
+  })
+  .then(data => {
+
+    const container = document.getElementById("offers-container");
+
+    const offers = Array.isArray(data) ? data : [];
+
+    if (offers.length === 0) {
+      container.innerHTML = "<p>No offers found</p>";
+      return;
+    }
+
+    container.innerHTML = offers.map(item => `
+      <a href="${item.link}" target="_blank"
+         style="display:inline-block;border:1px solid #ccc;padding:10px;margin:10px;text-decoration:none;">
+
+        <img src="${item.image}"
+             style="width:200px;height:150px;object-fit:cover;display:block;" />
+
+        <p>${item.location}</p>
+
+      </a>
+    `).join("");
+
+  })
+  .catch(err => {
+    console.error("Fetch error:", err);
+    document.getElementById("offers-container").innerHTML =
+      "<p style='color:red;'>Failed to load offers</p>";
+  });
+</script>
+
+<script>
+console.log("🔥 JavaScript is running correctly!");
+
+fetch("http://127.0.0.1:8000/api/shope/special_offer_list/")
+  .then(res => {
+    console.log("📡 API response received:", res);
+    return res.json();
+  })
+  .then(data => {
+    console.log("📦 JSON data:", data);
+  })
+  .catch(err => {
+    console.error("❌ Error fetching API:", err);
+  });
+</script>
+
+<script>
+    alert('hello')
+
+</script>
+
+</body>
+</html>
