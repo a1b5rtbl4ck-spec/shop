@@ -36,20 +36,18 @@ REST_FRAMEWORK = {
 
 INSTALLED_APPS = [
 
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
 
+    "rest_framework",
+    "drf_yasg",
 
-    'rest_framework',
-
-    'app_shope',
-
-    'app_account',
-
+    "app_shope",
+    "app_account",
 ]
 
 MIDDLEWARE = [
@@ -140,3 +138,10 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:5500",
     "https://yourdomain.com",
 ]
+
+REST_FRAMEWORK = {
+
+    'DEFAULT_SCHEMA_CLASS':
+    'drf_spectacular.openapi.AutoSchema',
+
+}
