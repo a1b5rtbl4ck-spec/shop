@@ -1,19 +1,29 @@
 from rest_framework.decorators import api_view
+
 from rest_framework.response import Response
+
 from django.shortcuts import get_object_or_404
 
-from app_shope.models import SpecialOffer, Product
+from app_shope.models import (
+    SpecialOffer,
+    Product,
+)
+
 from app_shope.api.serializers import (
+
     SpecialOfferSerializer,
-    ProductSerializer
+
+    ProductSerializer,
+
 )
 
 
+# ============================================
+# SPECIAL OFFER LIST
+# ============================================
+
 @api_view(["GET"])
 def special_offer_list(request):
-    """
-    Return all special offers.
-    """
 
     offers = SpecialOffer.objects.all()
 
@@ -25,27 +35,31 @@ def special_offer_list(request):
     return Response(serializer.data)
 
 
+# ============================================
+# SPECIAL OFFER DETAIL
+# ============================================
+
 @api_view(["GET"])
 def special_offer_detail(request, id):
-    """
-    Return one special offer by id.
-    """
 
     offer = get_object_or_404(
         SpecialOffer,
         id=id
     )
 
-    serializer = SpecialOfferSerializer(offer)
+    serializer = SpecialOfferSerializer(
+        offer
+    )
 
     return Response(serializer.data)
 
 
+# ============================================
+# PRODUCT LIST
+# ============================================
+
 @api_view(["GET"])
 def product_list(request):
-    """
-    Return all products.
-    """
 
     products = Product.objects.all()
 
@@ -57,17 +71,20 @@ def product_list(request):
     return Response(serializer.data)
 
 
+# ============================================
+# PRODUCT DETAIL
+# ============================================
+
 @api_view(["GET"])
 def product_detail(request, id):
-    """
-    Return one product by id.
-    """
 
     product = get_object_or_404(
         Product,
         id=id
     )
 
-    serializer = ProductSerializer(product)
+    serializer = ProductSerializer(
+        product
+    )
 
     return Response(serializer.data)
